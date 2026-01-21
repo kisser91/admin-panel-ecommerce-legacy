@@ -35,7 +35,7 @@ export const imageUploadHandler = async (formData: FormData) => {
 
   try {
     const { data, error } = await supabase.storage
-      .from('app-images')
+      .from('app-shop-images')
       .upload(fileName, fileEntry, {
         cacheControl: '3600',
         upsert: false,
@@ -48,7 +48,7 @@ export const imageUploadHandler = async (formData: FormData) => {
 
     const {
       data: { publicUrl },
-    } = await supabase.storage.from('app-images').getPublicUrl(data.path);
+    } = await supabase.storage.from('app-shop-images').getPublicUrl(data.path);
 
     return publicUrl;
   } catch (error) {
